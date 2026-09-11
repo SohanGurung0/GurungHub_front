@@ -50,7 +50,7 @@ export default function GameSection({ title, games }: GameSectionProps) {
         <h2 className="text-xl font-bold transition-colors text-text-primary">
           {title}
         </h2>
-        <Link href="#" className="text-xs text-brand-red hover:underline uppercase font-bold tracking-wider">
+        <Link href="#" className="text-xs hover:!text-brand-red hover:underline uppercase font-bold tracking-wider">
           View all
         </Link>
       </div>

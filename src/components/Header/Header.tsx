@@ -17,7 +17,7 @@ export default function Header() {
     <header className="h-12 flex items-center px-4 z-20 flex-shrink-0 transition-colors bg-header border-b border-border-theme shadow-border">
       {/* 1. GurungHub Logo */}
       <Link href="/" className="font-bold text-xl flex items-center shrink-0 mr-3 md:mr-5 group">
-        <span className="text-brand-red font-black tracking-tight group-hover:opacity-90 transition-opacity">
+        <span className="hover:!text-brand-red font-black tracking-tight group-hover:opacity-90 transition-opacity">
           GurungHub
         </span>
       </Link>
