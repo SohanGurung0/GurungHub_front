@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GurungHub - Play, Create & Share Indie Games",
+  title: "GurungHub - Play, Create & Share Games",
   description: "GurungHub is a marketplace for indie game creators and gamers.",
 };
 

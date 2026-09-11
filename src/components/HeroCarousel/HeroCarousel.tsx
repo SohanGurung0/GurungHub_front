@@ -30,8 +30,19 @@ export default function HeroCarousel() {
         />
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-        
-        {/* Content */}
+        {/* Free or paid banner */}
+        <div className="absolute top-6 right-6 text-surface ">
+          {game.price !== 'Free' ? (
+              <div className="bg-brand-red px-3 py-1 font-bold rounded-sm shadow-lg text-lg">
+                {game.price}
+              </div>
+          ) : (
+              <div className="bg-brand-green px-3 py-1 font-bold rounded-sm shadow-lg text-lg">
+                Free
+              </div>
+          )}
+        </div>
+        {/* Content bottom left author and other details*/}
         <div className="absolute bottom-0 left-0 right-0 p-6 flex justify-between items-end">
           <div>
             <h2 className="text-3xl font-bold text-white mb-2 drop-shadow-md">{game.title}</h2>
@@ -40,21 +51,22 @@ export default function HeroCarousel() {
               <span>•</span>
               <span>{game.tags.join(', ')}</span>
             </div>
-          </div>
+          </div>  {/*
           {game.price !== 'Free' ? (
             <div className="bg-text-primary text-surface px-3 py-1 font-bold rounded shadow-lg text-lg">
               {game.price}
             </div>
           ) : (
-            <div className="bg-brand-red text-white px-3 py-1 font-bold rounded shadow-lg text-lg">
+            <div className="bg-brand-green text-white px-3 py-1 font-bold rounded shadow-lg text-lg">
               Free
             </div>
-          )}
+          )} */}
         </div>
+
       </Link>
       
       {/* Dots Indicator */}
-      <div className="absolute bottom-4 right-6 flex space-x-2 z-20">
+      <div className="absolute bottom-4 right-6 flex space-x-2 z-20 ">
         {featuredGames.map((_, idx) => (
           <button
             key={idx}

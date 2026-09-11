@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { Game } from '@/data/games';
 import Link from 'next/link';
+import React from "react";
 
 type GameCardProps = {
   game: Game;
@@ -19,11 +20,17 @@ export default function GameCard({ game }: GameCardProps) {
           fill
           className='object-cover transition-transform duration-200 group-hover:scale-105'
         />
-        {game.price !== 'Free' && (
-          <div className="absolute bottom-2 left-2 px-1.5 py-0.5 text-xs font-bold rounded-sm shadow bg-text-primary text-surface">
-            {game.price}
-          </div>
-        )}
+        <div className="absolute bottom-2 left-2">
+            {game.price !== 'Free' ? (
+                <div className=" px-1.5 py-0.5 text-xs font-bold rounded-sm shadow bg-brand-red text-surface">
+                    {game.price}
+                </div>
+            ) : (
+                <div className=" px-1.5 py-0.5 text-xs font-bold rounded-sm  shadow bg-brand-green text-surface">
+                    Free
+                </div>
+            )}
+        </div>
       </Link>
       <div className='pt-2'>
         <h3 className='text-[15px] font-bold leading-tight group-hover:text-brand-red transition-colors text-text-primary'>
