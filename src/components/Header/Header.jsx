@@ -1,6 +1,3 @@
-"use client";
-
-import Link from 'next/link';
 import { useTheme } from '@/context/ThemeContext';
 
 export default function Header() {
@@ -16,22 +13,22 @@ export default function Header() {
   return (
     <header className="h-12 flex items-center px-4 z-20 flex-shrink-0 transition-colors bg-header border-b border-border-theme shadow-border">
       {/* 1. GurungHub Logo */}
-      <Link href="/" className="font-bold text-xl flex items-center shrink-0 mr-3 md:mr-5 group">
+      <a href="/" className="font-bold text-xl flex items-center shrink-0 mr-3 md:mr-5 group">
         <span className="hover:!text-brand-red font-black tracking-tight group-hover:opacity-90 transition-opacity">
           GurungHub
         </span>
-      </Link>
+      </a>
 
       {/* 2. Navigation Links */}
       <nav className="hidden lg:flex items-center space-x-1 md:space-x-2 text-[13px] font-semibold shrink-0">
         {navLinks.map((item) => (
-          <Link
+          <a
             key={item.label}
             href={item.href}
             className="px-2.5 py-1 rounded transition-all duration-200 hover:!text-brand-red hover:bg-black/5 dark:hover:bg-white/5 whitespace-nowrap group text-text-primary"
           >
             <span className="group-hover:text-brand-red transition-colors">{item.label}</span>
-          </Link>
+          </a>
         ))}
       </nav>
 
@@ -57,18 +54,18 @@ export default function Header() {
       {/* 4. Right side: Login, Register, Theme Toggle */}
       <div className="flex items-center space-x-2 md:space-x-4 shrink-0">
         <div className="flex items-center space-x-2 md:space-x-3 text-sm font-medium">
-          <Link
+          <a
             href="#"
             className="hover:!text-brand-red transition-colors whitespace-nowrap group text-text-primary"
           >
             <span className="group-hover:text-brand-red transition-colors">Log in</span>
-          </Link>
-          <Link
+          </a>
+          <a
             href="#"
             className="hover:!text-brand-red transition-colors whitespace-nowrap group text-text-primary"
           >
             <span className="group-hover:text-brand-red transition-colors">Register</span>
-          </Link>
+          </a>
         </div>
 
         {/* Far right crescent / half moon mode toggle button */}

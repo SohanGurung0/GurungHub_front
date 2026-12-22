@@ -1,4 +1,3 @@
-import React from 'react';
 import GameSection from '@/components/GameSection/GameSection';
 import { latestGames, games2D, horrorGames, freshGames } from '@/data/games';
 

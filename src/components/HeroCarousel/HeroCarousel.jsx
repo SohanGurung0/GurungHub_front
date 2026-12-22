@@ -1,7 +1,4 @@
-"use client";
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
+import { useState, useEffect } from 'react';
 import { featuredGames } from '@/data/games';
 
 export default function HeroCarousel() {
@@ -20,26 +17,24 @@ export default function HeroCarousel() {
 
   return (
     <div className="relative w-full aspect-[21/9] md:aspect-[3/1] bg-bg-dark rounded overflow-hidden mb-8 group shadow-sm">
-      <Link href="#" className="absolute inset-0 z-10">
-        <Image
+      <a href="#" className="absolute inset-0 z-10">
+        <img
           src={game.thumbnail}
           alt={game.title}
-          fill
-          className="object-cover opacity-80 transition-opacity duration-500"
-          priority
+          className="absolute inset-0 w-full h-full object-cover opacity-80 transition-opacity duration-500"
         />
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         {/* Free or paid banner */}
-        <div className="absolute top-6 right-6 text-surface ">
+        <div className="absolute top-6 right-6 text-surface">
           {game.price !== 'Free' ? (
-              <div className="bg-brand-red px-3 py-1 font-bold rounded-sm shadow-lg text-lg">
-                {game.price}
-              </div>
+            <div className="bg-brand-red px-3 py-1 font-bold rounded-sm shadow-lg text-lg">
+              {game.price}
+            </div>
           ) : (
-              <div className="bg-brand-green px-3 py-1 font-bold rounded-sm shadow-lg text-lg">
-                Free
-              </div>
+            <div className="bg-brand-green px-3 py-1 font-bold rounded-sm shadow-lg text-lg">
+              Free
+            </div>
           )}
         </div>
         {/* Content bottom left author and other details*/}
@@ -51,22 +46,12 @@ export default function HeroCarousel() {
               <span>•</span>
               <span>{game.tags.join(', ')}</span>
             </div>
-          </div>  {/*
-          {game.price !== 'Free' ? (
-            <div className="bg-text-primary text-surface px-3 py-1 font-bold rounded shadow-lg text-lg">
-              {game.price}
-            </div>
-          ) : (
-            <div className="bg-brand-green text-white px-3 py-1 font-bold rounded shadow-lg text-lg">
-              Free
-            </div>
-          )} */}
+          </div>
         </div>
+      </a>
 
-      </Link>
-      
       {/* Dots Indicator */}
-      <div className="absolute bottom-4 right-6 flex space-x-2 z-20 ">
+      <div className="absolute bottom-4 right-6 flex space-x-2 z-20">
         {featuredGames.map((_, idx) => (
           <button
             key={idx}

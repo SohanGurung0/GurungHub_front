@@ -1,15 +1,7 @@
-"use client";
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import GameCard from '@/components/GameCard/GameCard';
-import type { Game } from '@/data/games';
-import Link from 'next/link';
 
-type GameSectionProps = {
-  title: string;
-  games: Game[];
-};
-
-export default function GameSection({ title, games }: GameSectionProps) {
+export default function GameSection({ title, games }) {
   // We keep a track of the starting index (0 to games.length - 1)
   const [startIndex, setStartIndex] = useState(0);
   const [slideOffset, setSlideOffset] = useState(0); // in percentage: 0 or -25
@@ -50,9 +42,9 @@ export default function GameSection({ title, games }: GameSectionProps) {
         <h2 className="text-xl font-bold transition-colors text-text-primary">
           {title}
         </h2>
-        <Link href="#" className="text-xs hover:!text-brand-red hover:underline uppercase font-bold tracking-wider">
+        <a href="#" className="text-xs hover:!text-brand-red hover:underline uppercase font-bold tracking-wider">
           View all
-        </Link>
+        </a>
       </div>
 
       <div className="relative group/section">

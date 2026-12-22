@@ -1,12 +1,10 @@
-"use client";
-
 import Header from '@/components/Header/Header';
 import Sidebar from '@/components/Sidebar/Sidebar';
 import HeroCarousel from '@/components/HeroCarousel/HeroCarousel';
 import GameGrid from '@/components/GameGrid/GameGrid';
 import Footer from '@/components/Footer/Footer';
 
-export default function Home() {
+export default function App() {
   return (
     // Outer shell fills exactly the viewport — nothing scrolls except main
     <div className="h-screen flex flex-col font-primary overflow-hidden transition-colors bg-page text-text-primary">
