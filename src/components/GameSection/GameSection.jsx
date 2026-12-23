@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import GameCard from '@/components/GameCard/GameCard';
 
 export default function GameSection({ title, games }) {
@@ -42,9 +43,9 @@ export default function GameSection({ title, games }) {
         <h2 className="text-xl font-bold transition-colors text-text-primary">
           {title}
         </h2>
-        <a href="#" className="text-xs hover:!text-brand-red hover:underline uppercase font-bold tracking-wider">
+        <Link to="/games" className="text-xs hover:!text-brand-red hover:underline uppercase font-bold tracking-wider">
           View all
-        </a>
+        </Link>
       </div>
 
       <div className="relative group/section">
