@@ -1,7 +1,9 @@
 import { useTheme } from '@/context/ThemeContext';
+import { useAuth } from '@/context/AuthContext';
 
-export default function Header() {
+export default function Header({ onOpenAuth, onOpenAdmin }) {
   const { theme, toggleTheme } = useTheme();
+  const { user, logout } = useAuth();
 
   const navLinks = [
     { label: 'Browse Games', href: '#' },
@@ -51,22 +53,48 @@ export default function Header() {
         </div>
       </div>
 
-      {/* 4. Right side: Login, Register, Theme Toggle */}
+      {/* 4. Right side: Auth & Theme Toggle */}
       <div className="flex items-center space-x-2 md:space-x-4 shrink-0">
-        <div className="flex items-center space-x-2 md:space-x-3 text-sm font-medium">
-          <a
-            href="#"
-            className="hover:!text-brand-red transition-colors whitespace-nowrap group text-text-primary"
-          >
-            <span className="group-hover:text-brand-red transition-colors">Log in</span>
-          </a>
-          <a
-            href="#"
-            className="hover:!text-brand-red transition-colors whitespace-nowrap group text-text-primary"
-          >
-            <span className="group-hover:text-brand-red transition-colors">Register</span>
-          </a>
-        </div>
+        {user ? (
+          <div className="flex items-center space-x-2 md:space-x-3 text-sm font-medium">
+            <span className="text-xs text-text-muted hidden sm:inline">
+              {user.name} ({user.role})
+            </span>
+            {user.role === 'admin' && (
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className="px-2.5 py-1 rounded text-xs font-bold bg-brand-red text-white hover:opacity-90 cursor-pointer"
+              >
+                Admin
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={logout}
+              className="hover:!text-brand-red transition-colors whitespace-nowrap text-text-primary cursor-pointer"
+            >
+              Log out
+            </button>
+          </div>
+        ) : (
+          <div className="flex items-center space-x-2 md:space-x-3 text-sm font-medium">
+            <button
+              type="button"
+              onClick={() => onOpenAuth?.('login')}
+              className="hover:!text-brand-red transition-colors whitespace-nowrap group text-text-primary cursor-pointer"
+            >
+              <span className="group-hover:text-brand-red transition-colors">Log in</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenAuth?.('register')}
+              className="hover:!text-brand-red transition-colors whitespace-nowrap group text-text-primary cursor-pointer"
+            >
+              <span className="group-hover:text-brand-red transition-colors">Register</span>
+            </button>
+          </div>
+        )}
 
         {/* Far right crescent / half moon mode toggle button */}
         <button
